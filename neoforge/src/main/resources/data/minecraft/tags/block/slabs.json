@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "olympusmythology:pentelic_marble_slab",
+    "olympusmythology:polished_pentelic_marble_slab",
+    "olympusmythology:pentelic_marble_brick_slab",
+    "olympusmythology:cracked_pentelic_marble_brick_slab",
+    "olympusmythology:parthenon_terracotta_tile_slab"
+  ]
+}

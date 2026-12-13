@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": { "item": "olympusmythology:cracked_pentelic_marble_brick" },
+  "result": {
+    "id": "olympusmythology:cracked_pentelic_marble_brick_slab",
+    "count": 2
+  }
+}
