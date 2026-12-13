@@ -1,3 +1,8 @@
+# 1.2.0
+- Added the Polished Pentelic Marble Wall and the Cracked Pentelic Marble Brick Stairs, Slab and Wall
+- Pentelic Marble can now be cut in the stonecutter into any of its polished, brick and column variants, and Polished Pentelic Marble into any brick variant
+- Olympus stairs and slabs are now part of the stairs and slabs tags, so other mods recognize them
+
 # 1.1.3
 - The Poppy of Demeter is no longer a small flower, so it won't generate in other mods' biomes and endermen can't pick it up
 - Fixed the Poppy of Demeter spreading uncontrollably in some modded biomes, it no longer accelerates grass, moss or nylium

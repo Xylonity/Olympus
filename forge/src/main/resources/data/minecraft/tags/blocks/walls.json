@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "olympusmythology:pentelic_marble_wall",
-    "olympusmythology:pentelic_marble_brick_wall"
+    "olympusmythology:polished_pentelic_marble_wall",
+    "olympusmythology:pentelic_marble_brick_wall",
+    "olympusmythology:cracked_pentelic_marble_brick_wall"
   ]
 }

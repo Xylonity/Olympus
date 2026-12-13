@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "olympusmythology:block/cracked_pentelic_marble_brick",
+    "side": "olympusmythology:block/cracked_pentelic_marble_brick",
+    "top": "olympusmythology:block/cracked_pentelic_marble_brick"
+  }
+}

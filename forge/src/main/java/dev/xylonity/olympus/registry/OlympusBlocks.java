@@ -43,11 +43,15 @@ public final class OlympusBlocks {
     public static final ResourceEntry<Block> POLISHED_PENTELIC_MARBLE = BLOCKS.register("polished_pentelic_marble", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CALCITE)));
     public static final ResourceEntry<OlympusStairBlock> POLISHED_PENTELIC_MARBLE_STAIRS = BLOCKS.register("polished_pentelic_marble_stairs", () -> new OlympusStairBlock(POLISHED_PENTELIC_MARBLE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.CALCITE)));
     public static final ResourceEntry<SlabBlock> POLISHED_PENTELIC_MARBLE_SLAB = BLOCKS.register("polished_pentelic_marble_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.CALCITE)));
+    public static final ResourceEntry<WallBlock> POLISHED_PENTELIC_MARBLE_WALL = BLOCKS.register("polished_pentelic_marble_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.CALCITE).forceSolidOn()));
     public static final ResourceEntry<Block> PENTELIC_MARBLE_BRICK = BLOCKS.register("pentelic_marble_brick", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CALCITE)));
     public static final ResourceEntry<OlympusStairBlock> PENTELIC_MARBLE_BRICK_STAIRS = BLOCKS.register("pentelic_marble_brick_stairs", () -> new OlympusStairBlock(PENTELIC_MARBLE_BRICK.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.CALCITE)));
     public static final ResourceEntry<SlabBlock> PENTELIC_MARBLE_BRICK_SLAB = BLOCKS.register("pentelic_marble_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.CALCITE)));
     public static final ResourceEntry<WallBlock> PENTELIC_MARBLE_BRICK_WALL = BLOCKS.register("pentelic_marble_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.CALCITE).forceSolidOn()));
     public static final ResourceEntry<Block> CRACKED_PENTELIC_MARBLE_BRICK = BLOCKS.register("cracked_pentelic_marble_brick", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CALCITE)));
+    public static final ResourceEntry<OlympusStairBlock> CRACKED_PENTELIC_MARBLE_BRICK_STAIRS = BLOCKS.register("cracked_pentelic_marble_brick_stairs", () -> new OlympusStairBlock(CRACKED_PENTELIC_MARBLE_BRICK.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.CALCITE)));
+    public static final ResourceEntry<SlabBlock> CRACKED_PENTELIC_MARBLE_BRICK_SLAB = BLOCKS.register("cracked_pentelic_marble_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.CALCITE)));
+    public static final ResourceEntry<WallBlock> CRACKED_PENTELIC_MARBLE_BRICK_WALL = BLOCKS.register("cracked_pentelic_marble_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.CALCITE).forceSolidOn()));
     public static final ResourceEntry<PentelicMarbleColumnBlock> PENTELIC_MARBLE_COLUMN = BLOCKS.register("pentelic_marble_column", () -> new PentelicMarbleColumnBlock(BlockBehaviour.Properties.copy(Blocks.CALCITE)));
 
     public static final ResourceEntry<Block> PARTHENON_TERRACOTTA_TILES = BLOCKS.register("parthenon_terracotta_tiles", () -> new Block(BlockBehaviour.Properties.copy(Blocks.TERRACOTTA).sound(SoundType.DEEPSLATE_TILES)));

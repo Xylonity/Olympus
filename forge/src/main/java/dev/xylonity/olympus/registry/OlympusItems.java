@@ -43,11 +43,15 @@ public class OlympusItems {
     public static final ResourceEntry<BlockItem> POLISHED_PENTELIC_MARBLE = blockItem("polished_pentelic_marble", OlympusBlocks.POLISHED_PENTELIC_MARBLE);
     public static final ResourceEntry<BlockItem> POLISHED_PENTELIC_MARBLE_STAIRS = blockItem("polished_pentelic_marble_stairs", OlympusBlocks.POLISHED_PENTELIC_MARBLE_STAIRS);
     public static final ResourceEntry<BlockItem> POLISHED_PENTELIC_MARBLE_SLAB = blockItem("polished_pentelic_marble_slab", OlympusBlocks.POLISHED_PENTELIC_MARBLE_SLAB);
+    public static final ResourceEntry<BlockItem> POLISHED_PENTELIC_MARBLE_WALL = blockItem("polished_pentelic_marble_wall", OlympusBlocks.POLISHED_PENTELIC_MARBLE_WALL);
     public static final ResourceEntry<BlockItem> PENTELIC_MARBLE_BRICK = blockItem("pentelic_marble_brick", OlympusBlocks.PENTELIC_MARBLE_BRICK);
     public static final ResourceEntry<BlockItem> PENTELIC_MARBLE_BRICK_STAIRS = blockItem("pentelic_marble_brick_stairs", OlympusBlocks.PENTELIC_MARBLE_BRICK_STAIRS);
     public static final ResourceEntry<BlockItem> PENTELIC_MARBLE_BRICK_SLAB = blockItem("pentelic_marble_brick_slab", OlympusBlocks.PENTELIC_MARBLE_BRICK_SLAB);
     public static final ResourceEntry<BlockItem> PENTELIC_MARBLE_BRICK_WALL = blockItem("pentelic_marble_brick_wall", OlympusBlocks.PENTELIC_MARBLE_BRICK_WALL);
     public static final ResourceEntry<BlockItem> CRACKED_PENTELIC_MARBLE_BRICK = blockItem("cracked_pentelic_marble_brick", OlympusBlocks.CRACKED_PENTELIC_MARBLE_BRICK);
+    public static final ResourceEntry<BlockItem> CRACKED_PENTELIC_MARBLE_BRICK_STAIRS = blockItem("cracked_pentelic_marble_brick_stairs", OlympusBlocks.CRACKED_PENTELIC_MARBLE_BRICK_STAIRS);
+    public static final ResourceEntry<BlockItem> CRACKED_PENTELIC_MARBLE_BRICK_SLAB = blockItem("cracked_pentelic_marble_brick_slab", OlympusBlocks.CRACKED_PENTELIC_MARBLE_BRICK_SLAB);
+    public static final ResourceEntry<BlockItem> CRACKED_PENTELIC_MARBLE_BRICK_WALL = blockItem("cracked_pentelic_marble_brick_wall", OlympusBlocks.CRACKED_PENTELIC_MARBLE_BRICK_WALL);
     public static final ResourceEntry<BlockItem> PENTELIC_MARBLE_COLUMN = blockItem("pentelic_marble_column", OlympusBlocks.PENTELIC_MARBLE_COLUMN);
     public static final ResourceEntry<BlockItem> PARTHENON_TERRACOTTA_TILES = blockItem("parthenon_terracotta_tiles", OlympusBlocks.PARTHENON_TERRACOTTA_TILES);
     public static final ResourceEntry<BlockItem> PARTHENON_TERRACOTTA_TILE_STAIRS = blockItem("parthenon_terracotta_tile_stairs", OlympusBlocks.PARTHENON_TERRACOTTA_TILE_STAIRS);
