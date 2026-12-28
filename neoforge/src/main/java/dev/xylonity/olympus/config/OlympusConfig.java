@@ -88,6 +88,18 @@ public final class OlympusConfig {
 
     @ConfigEntry(
             category = "Bracers of Zeus",
+            comment = "Whether hitting another player spawns the lightning (PvP)"
+    )
+    public static boolean ZEUS_BRACERS_AFFECTS_PLAYERS = true;
+
+    @ConfigEntry(
+            category = "Bracers of Zeus",
+            comment = "Whether chained lightning can also bounce to nearby players, except teammates. Requires both the lightning bounce and the lightning against players to be enabled"
+    )
+    public static boolean ZEUS_BRACERS_CHAIN_AFFECTS_PLAYERS = false;
+
+    @ConfigEntry(
+            category = "Bracers of Zeus",
             comment = "Additional lightning damage dealt by the Bracers of Zeus",
             min = 0.0D,
             max = 1000.0D

@@ -23,7 +23,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.EntitySelector;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -66,7 +67,7 @@ public class BracersOfZeusItem extends ArtifactItem implements ICurioItem {
     }
 
     /// Applies the special effect of the bracers (thunder damage)
-    public static void tryActivateAbility(Mob firstTarget, ServerPlayer player, DamageSource triggeringSource, float healthDamage) {
+    public static void tryActivateAbility(LivingEntity firstTarget, ServerPlayer player, DamageSource triggeringSource, float healthDamage) {
         // Only applied by the bracers damage type
         if (!OlympusConfig.ZEUS_BRACERS_CHAIN_LIGHTNING_ENABLED || !(firstTarget.level() instanceof ServerLevel level) || triggeringSource.is(OlympusDamageTypes.LIGHTNING) || healthDamage <= 0) {
             return;
@@ -102,12 +103,11 @@ public class BracersOfZeusItem extends ArtifactItem implements ICurioItem {
         }
 
         // For each entity nearby, in chain (normal iterator)
-        Mob current = firstTarget;
+        LivingEntity current = firstTarget;
         final int chainJumps = OlympusConfig.ZEUS_BRACERS_CHAIN_JUMPS;
         for (int jump = 0; jump < chainJumps; jump++) {
-            final Mob next = findNextTarget(level, player, current, struckEntities);
-            // Instance checking also checks if the instance is not null, so double condition here
-            if (!(next instanceof Enemy)) {
+            final LivingEntity next = findNextTarget(level, player, current, struckEntities);
+            if (next == null) {
                 break;
             }
 
@@ -121,16 +121,24 @@ public class BracersOfZeusItem extends ArtifactItem implements ICurioItem {
 
     }
 
-    private static Mob findNextTarget(ServerLevel level, ServerPlayer player, Mob origin, Set<Integer> struckEntities) {
-        return level.getEntitiesOfClass(Mob.class, origin.getBoundingBox().inflate(OlympusConfig.ZEUS_BRACERS_CHAIN_RANGE),
-                        mob -> mob.isAlive() && !struckEntities.contains(mob.getId()) && !player.isAlliedTo(mob)
+    private static LivingEntity findNextTarget(ServerLevel level, ServerPlayer player, LivingEntity origin, Set<Integer> struckEntities) {
+        return level.getEntitiesOfClass(LivingEntity.class, origin.getBoundingBox().inflate(OlympusConfig.ZEUS_BRACERS_CHAIN_RANGE),
+                        entity -> canChainTo(player, entity) && entity.isAlive() && !struckEntities.contains(entity.getId()) && !player.isAlliedTo(entity)
                 )
                 .stream()
                 .min(Comparator.comparingDouble(origin::distanceToSqr))
                 .orElse(null);
     }
 
-    private static void strike(ServerLevel level, ServerPlayer player, Mob target, Vec3 start, Vec3 end, float damage, DamageSource damageSource, boolean skyStrike) {
+    private static boolean canChainTo(final ServerPlayer player, final LivingEntity entity) {
+        if (entity instanceof ServerPlayer target) {
+            return OlympusConfig.ZEUS_BRACERS_AFFECTS_PLAYERS && OlympusConfig.ZEUS_BRACERS_CHAIN_AFFECTS_PLAYERS && target != player && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(target) && player.canHarmPlayer(target);
+        }
+
+        return entity instanceof Enemy;
+    }
+
+    private static void strike(ServerLevel level, ServerPlayer player, LivingEntity target, Vec3 start, Vec3 end, float damage, DamageSource damageSource, boolean skyStrike) {
         // Lightning bolt particle and sound
         OlympusNetwork.sendNear(level, end, 128, LightningBoltPayload.TYPE, new LightningBoltPayload(start, end, skyStrike));
         level.playSound(null, end.x, end.y, end.z, OlympusSounds.ZEUS_BRACERS_LIGHTNING_STRIKE.get(), SoundSource.PLAYERS, skyStrike ? 2.5F : 0.8F, 0.9F + level.getRandom().nextFloat() * 0.2F);
@@ -158,7 +166,7 @@ public class BracersOfZeusItem extends ArtifactItem implements ICurioItem {
 
     }
 
-    private static void spawnLightningSparks(final ServerLevel level, final Mob target) {
+    private static void spawnLightningSparks(final ServerLevel level, final LivingEntity target) {
         final RandomSource random = level.getRandom();
         final int count = 5 + random.nextInt(6);
         final double horizontalRadius = target.getBbWidth() * 0.5D + 0.25D;
@@ -173,7 +181,7 @@ public class BracersOfZeusItem extends ArtifactItem implements ICurioItem {
 
     }
 
-    private static Vec3 midpoint(final Mob entity) {
+    private static Vec3 midpoint(final LivingEntity entity) {
         return entity.position().add(0, entity.getBbHeight() * 0.5, 0);
     }
 
