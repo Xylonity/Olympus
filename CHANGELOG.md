@@ -1,3 +1,8 @@
+# 1.1.5
+- Added a config option to disable the Bracers of Zeus lightning against players
+- Fixed the Bracers of Zeus not spawning a lightning when hitting players
+- Fixed the Bracers of Zeus chained lightning stopping when the nearest mob wasn't hostile
+
 # 1.1.4
 - Added the Polished Pentelic Marble Wall and the Cracked Pentelic Marble Brick Stairs, Slab and Wall
 - Pentelic Marble can now be cut in the stonecutter into any of its polished, brick and column variants, and Polished Pentelic Marble into any brick variant

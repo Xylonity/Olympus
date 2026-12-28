@@ -13,6 +13,7 @@ import dev.xylonity.olympus.common.item.PoseidonTridentItem;
 import dev.xylonity.olympus.common.item.SpearOfAresItem;
 import dev.xylonity.olympus.config.OlympusConfig;
 import dev.xylonity.olympus.common.worldgen.ParthenonWorldgen;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.event.level.LevelEvent;
 import dev.xylonity.olympus.registry.OlympusDamageTypes;
@@ -289,6 +290,10 @@ public final class OlympusServerEvents {
             // Bracers of zeus lightning bolt
             if (event.getEntity() instanceof Mob target) {
                 BracersOfZeusItem.tryActivateAbility(target, player, event.getSource(), event.getAmount());
+            }
+            else if (OlympusConfig.ZEUS_BRACERS_AFFECTS_PLAYERS && event.getEntity() instanceof ServerPlayer target && target != player) {
+                // Queued until the current hit is resolved cuz a lethal bolt in the middle of it would make the player die twice
+                player.server.tell(new TickTask(player.server.getTickCount(), () -> BracersOfZeusItem.tryActivateAbility(target, player, event.getSource(), event.getAmount())));
             }
 
         }
